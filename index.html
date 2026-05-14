@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Personality Color</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Arial', sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      transition: background 1s ease;
+      background: linear-gradient(135deg, #ffd6e7, #d6f0ff);
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.85);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      z-index: 2;
+      max-width: 400px;
+    }
+
+    h1 {
+      color: #444;
+      margin-bottom: 15px;
+    }
+
+    p {
+      margin-bottom: 15px;
+      color: #666;
+    }
+
+    input {
+      padding: 12px;
+      width: 80%;
+      border: 2px solid #ccc;
+      border-radius: 10px;
+      font-size: 16px;
+      text-align: center;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      border: none;
+      background: #ff7eb3;
+      color: white;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background: #ff5f9a;
+    }
+
+    #result {
+      margin-top: 15px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    /* Efek api */
+    .fire {
+      animation: fireGlow 1s infinite alternate;
+    }
+
+    @keyframes fireGlow {
+      from {
+        box-shadow: 0 0 20px orange;
+      }
+      to {
+        box-shadow: 0 0 40px red;
+      }
+    }
+
+    /* Ombak */
+    .wave {
+      position: absolute;
+      bottom: 0;
+      width: 200%;
+      height: 150px;
+      background: rgba(255,255,255,0.35);
+      border-radius: 40%;
+      animation: waveMove 6s linear infinite;
+      z-index: 1;
+    }
+
+    @keyframes waveMove {
+      from {
+        transform: translateX(0);
+      }
+      to {
+        transform: translateX(-50%);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container" id="box">
+    <h1>🎨 The Personality Color</h1>
+    <p>Ketik satu kata tentang perasaanmu hari ini</p>
+    <input type="text" id="moodInput" placeholder="contoh: marah / tenang">
+    <br>
+    <button onclick="ubahWarna()">Lihat Warna</button>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    function ubahWarna() {
+      const mood = document.getElementById("moodInput").value.toLowerCase().trim();
+      const body = document.body;
+      const result = document.getElementById("result");
+      const box = document.getElementById("box");
+
+      // hapus wave lama
+      const oldWave = document.querySelector(".wave");
+      if (oldWave) oldWave.remove();
+
+      box.classList.remove("fire");
+
+      if (mood === "marah") {
+        body.style.background = "linear-gradient(135deg, #ff1e1e, #8b0000)";
+        result.innerHTML = "🔥 Hari ini kamu sedang marah!";
+        box.classList.add("fire");
+
+      } else if (mood === "tenang") {
+        body.style.background = "linear-gradient(135deg, #4facfe, #00c6ff)";
+        result.innerHTML = "🌊 Hari ini kamu sedang tenang.";
+
+        const wave = document.createElement("div");
+        wave.classList.add("wave");
+        body.appendChild(wave);
+
+      } else {
+        body.style.background = "linear-gradient(135deg, #ffd6e7, #d6f0ff)";
+        result.innerHTML = "✨ Perasaan itu unik, warnanya lembut hari ini.";
+      }
+    }
+  </script>
+
+</body>
+</html>
